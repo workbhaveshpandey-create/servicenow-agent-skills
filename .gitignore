@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.env
+*.local.json
+snapshots/
+*.snapshot.json
+.DS_Store
