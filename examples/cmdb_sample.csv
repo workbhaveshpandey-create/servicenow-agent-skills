@@ -1,0 +1,6 @@
+name,sys_class_name,owned_by,support_group,location,install_status,sys_updated_on,serial_number
+web-server-01,cmdb_ci_server,alice,Infra,Haldwani,Installed,2026-12-20,SN001
+web-server-01,cmdb_ci_server,,Infra,,Installed,2026-06-01,SN001
+db-server-01,cmdb_ci_server,bob,DBA,Delhi,Installed,2026-12-22,SN002
+old-laptop-77,cmdb_ci_computer,,,Haldwani,,2025-01-15,SN003
+app-server-02,cmdb_ci_server,carol,Apps,Delhi,Installed,2026-12-21,SN004
