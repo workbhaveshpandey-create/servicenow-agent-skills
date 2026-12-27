@@ -1,0 +1,4 @@
+1. All users must use MFA for remote access.
+2. Customer data retention is 7 years.
+3. Exceptions require CISO approval.
+4. Passwords rotate every 90 days.

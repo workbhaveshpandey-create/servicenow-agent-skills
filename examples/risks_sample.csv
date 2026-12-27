@@ -1,0 +1,4 @@
+risk_id,risk,controls,owner
+R-1,Unauthorised access to customer data,MFA enforcement; quarterly access review,Security team
+R-2,Vendor SLA failure,Monthly vendor review,Vendor risk team
+R-3,Unpatched internet-facing server,,UNASSIGNED

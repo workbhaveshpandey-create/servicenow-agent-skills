@@ -1,0 +1,4 @@
+1. All users must use MFA for remote access.
+2. Customer data retention is 5 years and data must be encrypted at rest.
+3. Exceptions require CISO approval and annual attestation.
+4. Privileged access is reviewed monthly.
