@@ -75,6 +75,7 @@
 - Say which agents are script backed and which are knowledge workflows. The roster marks every agent.
 - Say the pack is tested on sample data until it has run read-only against a real instance or PDI.
 - Never claim a competitor product is beaten on depth, certification or enterprise support. Claim only what the roster, scripts and tests prove.
+- Never name any third-party product or company in this pack, its files, keywords or reports. Describe every job in generic ServiceNow words only.
 
 ## Available connectors
 

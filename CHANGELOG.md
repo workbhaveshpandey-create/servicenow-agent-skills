@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-27
+
+- Cleaned every routing keyword to generic ServiceNow words. No third-party product or company names anywhere in the pack.
+
 ## 0.2.0 — 2026-12-27
 
 - 36 named specialist agents in a machine-readable roster
