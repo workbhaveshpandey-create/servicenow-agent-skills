@@ -1,5 +1,5 @@
 name: "servicenow_agent"
 title: "ServiceNow Agent Skill Pack"
-description: "Connect to a ServiceNow instance and run agent-native tools for CMDB health, catalog cleanup, flows, ITSM, change risk, licensing, GRC and AI governance, with read-only checks first and approval before any write."
+description: "Use for any ServiceNow task in English or Hinglish: route the request to 36 named specialist agents for CMDB and estate health, catalog, flows and build, change risk, SLA, sentiment, licence cost, GRC risk and policy, compliance intake, AI governance, board packs, drift and upgrade readiness, with read-only checks first, deterministic scripts for numbers, and approval before any write."
 category: "Work and knowledge"
 include_in_prompt: false

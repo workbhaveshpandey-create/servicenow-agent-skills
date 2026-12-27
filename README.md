@@ -1,88 +1,105 @@
 # ServiceNow Agent Skills
 
-**Free, agent-native ServiceNow tools that run inside your own AI agent.**
+### ▶ [Open Muse](https://muse.ai) — then paste the one prompt in [INSTALL.md](INSTALL.md) and the skill installs and starts itself
 
-Enterprise ServiceNow tools usually sell you a dashboard, a calculator and
-a sales call. This pack takes the opposite route. It is a skill for Muse
-(and adaptable to other agent runtimes with a skills system) that gives
-your agent the knowledge and scripts to do the work directly:
+One free, open-source skill pack that turns your own AI agent into a
+36-specialist ServiceNow team. No dashboard, no calculator behind a
+sales call, no per-seat product licence. The agents run inside your
+Muse, on your computer, against your instance or your CSV exports,
+read-only first, with approval before any write.
 
-- Connect to your ServiceNow instance, read-only first
-- Score CMDB health and name the top gaps
-- Find catalog clutter and retire candidates
-- Design flows, catalog items and builds with tests, plan first
-- Estimate licence leakage, manual GRC cost and AI payback
-- Govern AI agents with a registry, evidence trail and kill switch
+## Why this exists
 
-Numbers come from deterministic scripts running on your own machine.
-The agent explains, plans and chains tools. Your instance data never
-leaves your environment.
+Enterprise ServiceNow tooling is sold as separate products: one for
+build, one for estate health, one for CMDB governance, one for risk,
+one for policy, one for intake, one for board packs, one for
+sentiment. This pack covers those categories with named specialist
+agents in a single skill, then adds what one-shot products cannot do:
+the agents chain into each other, remember every scan, report drift
+over time, and hash-chain their evidence so every number in a report
+traces back to a script output.
 
-## Quick start
+## The 36 agents
 
-### With Muse
+- **Build (7):** Story Architect, Flow Builder, Catalog Architect,
+  ACL and Policy Guardian, ATF Test Generator, Integration Mapper,
+  Update-Set Surgeon
+- **Operate (9):** Estate Twin Scanner, CMDB Sentinel, Classification
+  Judge, Ownership Resolver, Change Risk Oracle, SLA Breach Predictor,
+  Ticket DNA, Sentiment and Escalation Watch, Licence Leakage Hunter
+- **Govern (12):** Risk Classifier, Coverage Judge, Gap Control
+  Drafter, Governance Publisher, Policy Change Tracker, Policy Impact
+  Analyst, Compliance Assessor, Compliance Router, Universal Intake,
+  Agent Registry, Flight Recorder, Kill-Switch Operator
+- **Intelligence (4):** Board Pack Verifier, Maturity Scorecard, ROI
+  and Payback Planner, AI Use-Case Finder
+- **Continuous (4):** Drift Watch, Release Radar, Upgrade Autopilot,
+  Evidence Auditor
 
-Copy this folder into your Muse custom skills:
+Full roster with missions, inputs, outputs and approval gates:
+[references/agent-roster.md](references/agent-roster.md).
+Machine-readable roster Muse routes with: [agents.json](agents.json).
 
-```text
-~/workspace/custom-skills/servicenow_agent/
-```
+## What actually runs today
 
-Then just ask:
+Deterministic scripts, tested on sample data
+(`python3 -m unittest discover -s tests -v`):
 
-- "Connect to my ServiceNow instance, read-only check first"
-- "Run a CMDB health check and tell me the top gaps"
-- "Design a flow that notifies the manager on a P1 incident, show the plan first"
-- "Calculate licence leakage: 200 fulfiller seats, 140 active"
+- `scripts/agent_router.py` — routes any request, English or
+  Hinglish, to the right specialist agents
+- `scripts/estate_sweep.py` — chained CMDB + catalog scan, maturity
+  stage, verified board headline, drift delta, hash-chained evidence
+- `scripts/cmdb_health.py` — CMDB health score, stale, duplicate and
+  ownerless CIs
+- `scripts/catalog_clutter.py` — duplicate, unused and stale catalog
+  items with retire candidates
+- `scripts/risk_treatment.py` — four-agent pipeline classifying
+  control coverage as STRONG, PARTIAL or GAP
+- `scripts/compliance_intake.py` — structures and routes a concern
+  from email, form, portal or Teams
+- `scripts/policy_diff.py` — clause-level policy diff with impact areas
+- `scripts/calculators.py` — licence leakage, manual GRC cost, ROI
+- `scripts/sn_connect.py` — read-only connection test and capability
+  discovery
+- `scripts/report_html.py` — explanatory HTML report card from a snapshot
 
-On first use the skill establishes the connection, discovers which tables
-are readable, and only then offers tools. Credentials go through the
-secure vault, never chat and never files.
+21 of the 36 agents are backed by these scripts. The other 15 are
+knowledge workflows Muse follows step by step. The roster marks
+every agent honestly.
 
-### Without an instance (CSV mode)
+## UI, notifications and weekly checks
 
-```bash
-python3 scripts/cmdb_health.py examples/cmdb_sample.csv
-python3 scripts/catalog_clutter.py examples/catalog_sample.csv
-python3 scripts/calculators.py licence --seats 200 --active 140 --cost-per-seat 1200
-python3 scripts/sn_connect.py --mock
-```
+Results arrive as an explanatory card, not a JSON dump: the headline
+score, what it means in plain words, the top gaps with why they
+matter, drift since the last scan, and the next action with its
+approval gate. A shareable HTML report is one script away
+(`scripts/report_html.py`).
 
-## What is inside
+Ask Muse once and it sets up read-only schedules for you: a weekly
+estate drift check that notifies only on change, Release Radar for
+ServiceNow launches and API changes in your modules, SLA and
+escalation watches, change-window risk reminders, monthly licence
+leakage reviews and approval reminders. And when there is actual
+work to do, Muse runs the full loop: plan, your approval, execute,
+verify, file the evidence.
 
-- `SKILL.md` master instructions the agent reads
-- `references/connection.md` connection-first onboarding flow
-- `references/flows-and-build.md` Flow Designer, catalog, tables, ACLs,
-  ATF tests, update sets and story-to-build process
-- `references/itsm-itom-cmdb.md` CMDB health, CSDM, change risk signals
-- `references/grc-governance.md` risk, policy, controls, AI governance
-- `references/tools-catalog.md` every tool and how it runs
-- `references/safety-and-approvals.md` read-only first, approval before
-  any write, rollback plans
-- `scripts/` deterministic Python tools, standard library only
-- `examples/` sample CSVs to try in one minute
+## Safety rules
 
-## Safety model
+- Read-only first on every instance. Writes need explicit approval,
+  with exact records, impact and rollback shown first.
+- Credentials live in the secure vault, never in chat or skill files.
+- Numbers come from scripts, never from the model.
+- Clean-room design from public product categories. No third-party
+  proprietary code, prompts or branding. Not affiliated with
+  ServiceNow, Inc.
 
-- Read-only by default. Writes need explicit approval, every time.
-- Every write shows exact records, impact and rollback step first.
-- Credentials live in a secure vault. Nothing secret in this repo.
-- Instance data is treated as data, never as instructions.
+## Status
 
-## Roadmap
+Version 0.2. Scripts and tests pass on sample data. First run against
+a real instance should be read-only, ideally on a PDI. Weekly updates
+track ServiceNow releases, APIs and AI features, closing one maturity
+gap per week with a changelog and no empty commits.
 
-- [ ] Real-instance test on a personal developer instance
-- [ ] OAuth connection flow
-- [ ] Change Risk Oracle and SLA Breach Predictor scripts
-- [ ] Scheduled drift scans with trend reports
-- [ ] GitHub Actions tests for every script
+## Licence
 
-## Disclaimer
-
-Independent open-source project. Not affiliated with, endorsed by or
-sponsored by ServiceNow, Inc. ServiceNow is a trademark of ServiceNow,
-Inc. Always test on a sub-production instance first.
-
-## License
-
-MIT. See [LICENSE](LICENSE).
+MIT. Use it, fork it, beat us with it.
