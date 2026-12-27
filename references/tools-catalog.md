@@ -81,3 +81,22 @@ Tools alag khade nahi hote. CMDB scan me gap mila toh remediation plan
 banta hai. Sentiment gira toh escalation predictor jaagta hai. Change
 risk high aaya toh upgrade readiness se cross-check hota hai. Yahi
 agent-native design hai jo one-shot web calculators nahi de sakte.
+
+## v0.2 agent layer
+
+- Agent Router: har request ko 36 named specialist agents me se sahi
+  agents tak route karta hai. `python3 scripts/agent_router.py "<request>"`
+  Coverage dekhne ke liye `--coverage`, poori list ke liye `--list`.
+- Estate Sweep: CMDB + catalog scan chain karke ek snapshot, maturity
+  stage, verified board headline, drift delta aur hash-chained
+  evidence deta hai. `python3 scripts/estate_sweep.py --cmdb <csv>
+  --catalog <csv> --out snapshot.json`
+- Risk Treatment Pipeline: Risk Classifier, Coverage Judge, Gap
+  Control Drafter aur Governance Publisher, chaar alag agents, ek
+  deterministic script. `python3 scripts/risk_treatment.py <risks.csv>`
+- Compliance Intake: Universal Intake, Compliance Assessor aur
+  Compliance Router. `python3 scripts/compliance_intake.py --text "..."`
+- Policy Diff: Policy Change Tracker aur Policy Impact Analyst.
+  `python3 scripts/policy_diff.py <old.txt> <new.txt>`
+- Poora roster, har agent ka mission, input, output aur gate:
+  references/agent-roster.md aur agents.json.
