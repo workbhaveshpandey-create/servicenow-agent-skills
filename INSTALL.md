@@ -1,8 +1,9 @@
 # Start in Muse in under a minute
 
-Muse does not offer a public one-click skill install link yet, so this
-is the closest honest version: one click to open Muse, one paste, and
-the skill installs and starts itself.
+You do not need to be technical. Two steps, about one minute.
+Muse does not have a one-click install link for skills yet, so this
+is the closest honest version: open Muse, paste one message, done.
+Muse does the rest itself.
 
 ## Step 1: Open Muse
 
@@ -22,7 +23,9 @@ read-only first, never ask for a password in chat, and route my first
 request through scripts/agent_router.py.
 ```
 
-## Step 3: Talk normally
+## Step 3: Just ask, in your own words
+
+You do not need special commands. Talk normally.
 
 After that, just say things like:
 

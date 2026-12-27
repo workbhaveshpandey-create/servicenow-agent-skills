@@ -60,6 +60,11 @@
 
 - Read [the UI and notifications reference](references/ui-notifications-weekly.md) before presenting any score, verdict or report.
 - Explain in four layers every time: the answer, the plain meaning, the top evidence, and the next action with its approval gate.
+- Write for a normal non-technical person first. Short sentences. One idea per line. No buzzwords, no hype, no AI-sloppy filler.
+- Explain every technical word the first time it appears, in brackets, in everyday words. CMDB means the list of all computers, servers and software the company owns. A CI is one item in that list. Drift means what changed since last time.
+- Give numbers a meaning. Never say only "health score 67". Say "67 out of 100. Theek hai, par saaf-safai chahiye" or the English equivalent in the user's language.
+- Keep the design clean and restrained. Plain background, one accent colour, no gradients, no glow, no stock AI graphics, no emoji decoration.
+- If the user is technical and asks for detail, then show tables, fields and script output. Detail is the second layer, never the first.
 - Show scores and verdicts as a visual card with `widget.create_html_widget`, or generate a shareable report with `python3 ~/workspace/custom-skills/servicenow_agent/scripts/report_html.py <snapshot.json> --out report.html`.
 - Offer next actions as one-tap choices with `muse.create_options` when a decision is needed.
 - When the user wants notifications or weekly checking, set up the chosen read-only schedule with `cron.add` from the reference templates and state the schedule back in plain words.

@@ -1,12 +1,29 @@
 # ServiceNow Agent Skills
 
+![ServiceNow Agent Skills — 36 helpers, one skill, ask in normal words](assets/banner.png)
+
 ### ▶ [Open Muse](https://muse.ai) — then paste the one prompt in [INSTALL.md](INSTALL.md) and the skill installs and starts itself
 
-One free, open-source skill pack that turns your own AI agent into a
-36-specialist ServiceNow team. No dashboard, no calculator behind a
-sales call, no per-seat product licence. The agents run inside your
-Muse, on your computer, against your instance or your CSV exports,
-read-only first, with approval before any write.
+## In simple words
+
+ServiceNow is the software many companies use to track computers,
+requests, problems and approvals.
+
+This pack teaches your Muse to help with that work. You just ask in
+normal words, English or Hinglish:
+
+- "Check the health of our ServiceNow and tell me what is wrong."
+- "CMDB health check karo, sabse badi gadbad batao."
+- "Every Monday, check again and tell me only if something changed."
+
+Muse checks, explains the result in simple words, and asks before
+changing anything. It is free. Your data stays on your computer.
+
+Behind that simple chat there are 36 specialist helpers, called
+agents. Each one does one job well: checking the asset list, finding
+wasted licence money, reading policy changes, preparing board
+reports, watching for problems before they grow. You do not need to
+know their names. Muse picks the right ones for your question.
 
 ## Why this exists
 
