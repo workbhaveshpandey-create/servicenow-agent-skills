@@ -42,7 +42,7 @@ traces back to a script output.
   ACL and Policy Guardian, ATF Test Generator, Integration Mapper,
   Update-Set Surgeon
 - **Operate (9):** Estate Twin Scanner, CMDB Sentinel, Classification
-  Judge, Ownership Resolver, Change Risk Oracle, SLA Breach Predictor,
+  Judge, Ownership Resolver, Change Risk Predictor, SLA Breach Predictor,
   Ticket DNA, Sentiment and Escalation Watch, Licence Leakage Hunter
 - **Govern (12):** Risk Classifier, Coverage Judge, Gap Control
   Drafter, Governance Publisher, Policy Change Tracker, Policy Impact
@@ -73,14 +73,18 @@ Deterministic scripts, tested on sample data
 - `scripts/risk_treatment.py` — four-agent pipeline classifying
   control coverage as STRONG, PARTIAL or GAP
 - `scripts/compliance_intake.py` — structures and routes a concern
-  from email, form, portal or Teams
+  from email, form, portal or chat
 - `scripts/policy_diff.py` — clause-level policy diff with impact areas
 - `scripts/calculators.py` — licence leakage, manual GRC cost, ROI
 - `scripts/sn_connect.py` — read-only connection test and capability
   discovery
 - `scripts/report_html.py` — explanatory HTML report card from a snapshot
+- `scripts/release_radar.py` — what ServiceNow launched lately, filtered
+  to your modules, with a plain security-patch check for your version.
+  Latest knowledge lives in `references/latest-releases.md`, refreshed
+  weekly from official ServiceNow sources only
 
-21 of the 36 agents are backed by these scripts. The other 15 are
+22 of the 36 agents are backed by these scripts. The other 14 are
 knowledge workflows Muse follows step by step. The roster marks
 every agent honestly.
 

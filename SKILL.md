@@ -3,7 +3,7 @@
 ## When to use this skill
 
 - Use this skill for any ServiceNow task, in English, Hinglish or a mix of both.
-- Use it when the user mentions ServiceNow, CMDB, CSDM, Flow Designer, catalog items, incidents, change risk, SLA, Now Assist, AI agents on ServiceNow, GRC, risk, policy, controls, licence cost, upgrade readiness or instance health.
+- Use it when the user mentions ServiceNow, CMDB, CSDM, Flow Designer, catalog items, incidents, change risk, SLA, Now Assist, ServiceNow Otto, AI agents and AI specialists on ServiceNow, Brazil or Australia release, patch or security advisory, GRC, risk, policy, controls, licence cost, upgrade readiness or instance health.
 - Use it when the user gives a ServiceNow CSV export, an instance URL, a user story, a policy document or a compliance concern and wants analysis, a build plan or a report.
 
 ## First move on every request
@@ -32,6 +32,7 @@
 - Run risk treatment with `python3 ~/workspace/custom-skills/servicenow_agent/scripts/risk_treatment.py <risks.csv>`.
 - Run compliance intake with `python3 ~/workspace/custom-skills/servicenow_agent/scripts/compliance_intake.py --text "<concern>"`.
 - Run policy diffs with `python3 ~/workspace/custom-skills/servicenow_agent/scripts/policy_diff.py <old.txt> <new.txt>`.
+- Run release checks with `python3 ~/workspace/custom-skills/servicenow_agent/scripts/release_radar.py --modules <modules> --version "<instance version>"`. Latest launch knowledge is in [the latest releases reference](references/latest-releases.md). If the script says the data is stale, refresh it from official ServiceNow sources before answering.
 - Run money calculations with `python3 ~/workspace/custom-skills/servicenow_agent/scripts/calculators.py licence --seats <n> --active <n> --cost-per-seat <n>`.
 - Present script output as the numbers of record. Never invent a score, count or cost the script did not produce.
 - Save each scan snapshot with its date so Drift Watch can compare the next run against it.
