@@ -66,7 +66,7 @@ explicitly approves a write action for that schedule.
 - SLA and escalation watch: on the user's chosen cadence, flag cases
   near breach or with rising frustration before they escalate.
 - Change window reminder: before a scheduled deployment, re-run
-  Change Risk Oracle and send the risk summary with mitigations.
+  Change Risk Predictor and send the risk summary with mitigations.
 - Licence leakage review: monthly seat check with the leakage cost,
   notify when unused seats cross the user's threshold.
 - Approval reminders: when a plan, draft control or retire list is

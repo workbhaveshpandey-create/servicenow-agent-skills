@@ -18,7 +18,10 @@ tools ko chain karta hai.
 - Catalog Clutter Analyser: duplicate, unused aur unapproved catalog
   items. CSV mode: `python3 scripts/catalog_clutter.py <catalog.csv>`.
 - Release Radar: naye ServiceNow release me user ke modules par kya
-  badla. Scheduled check se chalta hai, sirf relevant changes par alert.
+  badla, plain words me, source ke saath. Script se chalta hai:
+  `python3 scripts/release_radar.py --modules itsm,csm --version "Brazil Patch 4"`.
+  Data `references/releases.json` me hai, har hafte official sources se
+  refresh hota hai. 14 din se purana data ho toh script warning deta hai.
 
 ## Delivery and build
 
@@ -33,7 +36,7 @@ tools ko chain karta hai.
 
 ## ITSM and operations
 
-- Change Risk Oracle: purane changes ke pattern se naye change ka fail
+- Change Risk Predictor: purane changes ke pattern se naye change ka fail
   risk predict karna, deploy se pehle.
 - SLA Breach Predictor: breach se pehle warning aur intervention plan.
 - Ticket DNA: duplicate incidents aur root cause clusters dhundna.

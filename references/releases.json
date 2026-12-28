@@ -1,0 +1,146 @@
+{
+  "checked_on": "2026-12-28",
+  "note": "Official ServiceNow sources only. Har item ke saath source link hai. Ye data weekly check me refresh hota hai; 14 din se purana ho toh script warning deta hai.",
+  "current_family": {
+    "name": "Brazil",
+    "latest_patch": "Brazil Patch 4",
+    "also_available": "Brazil Patch 3m",
+    "released_on": "2026-12-22",
+    "patching_targets": {
+      "Australia": "Australia Patch 5c W51",
+      "Zurich": "Zurich Patch 12b W51"
+    },
+    "source": "https://www.servicenow.com/docs/r/release-notes/available-versions.html"
+  },
+  "security_advisory": {
+    "issued_on": "2026-12-17",
+    "id": "December 2026 CVE batch",
+    "cves": [
+      {
+        "id": "CVE-2026-138442",
+        "risk": "critical",
+        "plain": "Script sandbox se bahar nikalne ki kamzori thi. Kuch limited misuse bhi dekha gaya, fix se pehle."
+      },
+      {
+        "id": "CVE-2026-133518",
+        "risk": "medium",
+        "plain": "Galat access control. Kuch halaton me bina login data badla ja sakta tha."
+      },
+      {
+        "id": "CVE-2026-129922",
+        "risk": "high",
+        "plain": "Cross-site scripting. Dusre user ke browser me script chal sakti thi."
+      }
+    ],
+    "fixed_from_patch": {
+      "brazil": 2,
+      "australia": 5,
+      "zurich": 12
+    },
+    "fixed_note": "In patch numbers ya usse aage wale versions me teeno fixes hain (hotfix week W46 ya baad ka hona chahiye jab patch number barabar ho). Self-hosted ho toh turant patched version par jao.",
+    "source": "https://support.servicenow.com/kb?id=kb_article_view&sysparm_article=KB3241765"
+  },
+  "changes": [
+    {
+      "id": "ai-off-by-default",
+      "date": "2026-12",
+      "title": "December 2026 se bahut si AI cheezein default OFF hain",
+      "plain": "Nayi generative AI skills, AI agents, agentic workflows aur AI specialists apne aap on nahi hote. Jo pehle se chal raha tha, woh on rehta hai. Naya wala khud on karna padta hai.",
+      "action": "Upgrade ke baad list banao: kaunsi AI cheez chal rahi thi, kaunsi band mili. Skills AI Admin Hub se on karo, agents aur specialists AI Agent Studio se. Har ek ka owner tay karo, bina owner ke on mat karo.",
+      "modules": [
+        "ai",
+        "itsm",
+        "csm",
+        "hrsd",
+        "grc",
+        "spm",
+        "platform"
+      ],
+      "source": "https://store.servicenow.com/sn_appstore_store.do?_escaped_fragment_=/store/application/ae2a30de771001100175a9077b5a999e"
+    },
+    {
+      "id": "otto-panel-agents",
+      "date": "2026-12",
+      "title": "AI agents ab Otto panel me seedha chal sakte hain",
+      "plain": "Pehle agent tak workflow ke through jana padta tha. Ab agent ko Otto panel aur Otto assistants ke liye configure karke seedha use kar sakte ho, bina workflow wrapper ke.",
+      "action": "Wrapper hatao toh agent ke apne access rules hi gate hain. Pehle agent ke tools aur access check karo, phir panel me do. Read-only se shuru karo.",
+      "modules": [
+        "ai",
+        "platform",
+        "itsm",
+        "csm",
+        "hrsd"
+      ],
+      "source": "https://www.servicenow.com/docs/r/australia/release-notes/rn-summary-changes.html"
+    },
+    {
+      "id": "ai-admin-center-rename",
+      "date": "2026-12",
+      "title": "Now Assist Center ka naya naam AI Admin Center hai",
+      "plain": "Naam badla hai, kaam wahi hai. Naya Lux look bhi aaya hai, matlab pages aur navigation naye dikhte hain.",
+      "action": "Apni team ki guide aur training me purana naam dhoondh kar naya naam likho, taaki log galat jagah na dhoondhein.",
+      "modules": [
+        "ai",
+        "platform"
+      ],
+      "source": "https://www.servicenow.com/docs/r/australia/release-notes/rn-summary-changes.html"
+    },
+    {
+      "id": "csm-case-specialist",
+      "date": "2026-12",
+      "title": "CSM ke liye CRM Case Management AI Specialist aaya",
+      "plain": "Ye ek digital worker hai jo customer cases ki queue se khud case uthata hai, check karta hai, duplicate dhoondhta hai, knowledge padhta hai, phir ya solve karta hai, ya customer se missing cheez mangta hai, ya insaan ko bhej deta hai. Store se AI Specialists for Customer Service Management v1.0 app se aata hai. CSM Prime chahiye. Domain separation abhi supported nahi hai.",
+      "action": "Pehle Copilot mode me chalao, matlab woh sirf sujhav de, insaan approve kare. Autopilot default hai, use jaan-bujh kar hi chuno. Jo specialist saath aaya hai uski copy par kaam karo, original ko mat chhedo. Test asli record par hota hai, isliye safe case chuno.",
+      "modules": [
+        "csm",
+        "ai"
+      ],
+      "source": "https://www.servicenow.com/community/csm-articles/agentic-workforce-for-csm-crm-case-management-ai-specialist/ta-p/3631319"
+    },
+    {
+      "id": "employeeworks-dec",
+      "date": "2026-12",
+      "title": "EmployeeWorks Web App ka December 2026 release",
+      "plain": "Employees apni pasand ki cheezein Favorites me rakh sakte hain, chhutti se pehle delegate set kar sakte hain, aur topic pages par rich microsites ban sakte hain. Tasks aur Requests me open aur completed alag-alag dikhta hai.",
+      "action": "Plugin ke naam badle hain. Naya Extended plugin ID sn_ex_emp_hub_mw_adv hai. Store me naam nahi, plugin ID match karo. Purana plugin apne aap naye naam se install ho jata hai.",
+      "modules": [
+        "hrsd",
+        "platform",
+        "employee"
+      ],
+      "source": "https://www.servicenow.com/community/sn-employeeworks-blog/what-s-new-in-servicenow-employeeworks-web-app-december-2026/ba-p/3630823"
+    },
+    {
+      "id": "build-agent-studio",
+      "date": "2026-12",
+      "title": "Build Agent ab ServiceNow Studio ka chat panel hai",
+      "plain": "December 2026 store release (Brazil Patch 4 ke saath) me Build Agent Studio ke andar chat panel ban gaya hai, aur purana IDE ab Studio ka Explorer view hai.",
+      "action": "Build ka kaam Studio se karo. Jo bhi Build Agent banaye, use update set me rakho, test karo, aur approval ke bina publish mat karo.",
+      "modules": [
+        "platform",
+        "build",
+        "app-engine"
+      ],
+      "source": "https://www.servicenow.com/community/servicenow-otto-for-creator/build-agent-in-servicenow-getting-started-guide-brazil-ga/ta-p/3629643"
+    },
+    {
+      "id": "brazil-patch-4",
+      "date": "2026-12-22",
+      "title": "Brazil Patch 4 aur Patch 3m available hain",
+      "plain": "Brazil abhi ki family release hai. Patch 4 aur monthly Patch 3m 22 December 2026 ko aaye. Patch 3m me Store apps ke naye versions bhi hote hain.",
+      "action": "Apna version check karo. Patch se peeche ho toh pehle sub-production par test karo, phir production ka plan banao.",
+      "modules": [
+        "platform",
+        "itsm",
+        "itom",
+        "csm",
+        "hrsd",
+        "grc",
+        "spm",
+        "secops",
+        "cmdb"
+      ],
+      "source": "https://www.servicenow.com/docs/r/release-notes/available-versions.html"
+    }
+  ]
+}
