@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Universal compliance intake: Assessor + Router agents, deterministic.
 
-Takes a concern from any channel (email, form, portal, Teams) as plain
+Takes a concern from any channel (email, form, portal, chat) as plain
 text, structures it, classifies type/severity by transparent keyword
 rules, and routes it by configured rules. It proposes a record; it
 never creates one without approval.
@@ -66,7 +66,7 @@ def main():
     ap.add_argument("--text", default="")
     ap.add_argument("--file", default="")
     ap.add_argument("--channel", default="email",
-                    choices=["email", "form", "portal", "teams"])
+                    choices=["email", "form", "portal", "chat"])
     args = ap.parse_args()
     text = args.text
     if args.file:
