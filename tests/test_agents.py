@@ -12,6 +12,7 @@ import agent_router  # noqa: E402
 import compliance_intake  # noqa: E402
 import estate_sweep  # noqa: E402
 import policy_diff  # noqa: E402
+import release_radar  # noqa: E402
 import report_html  # noqa: E402
 import risk_treatment  # noqa: E402
 
@@ -39,7 +40,7 @@ class RosterTest(unittest.TestCase):
     def test_router_finds_change_risk(self):
         hits = agent_router.route("change risk check, kal deploy hai",
                                   self.agents)
-        self.assertEqual(hits[0]["id"], "change-risk-oracle")
+        self.assertEqual(hits[0]["id"], "change-risk-predictor")
 
     def test_router_finds_cmdb(self):
         hits = agent_router.route("cmdb me stale duplicate ci dhundo",
@@ -96,6 +97,40 @@ class PipelineTest(unittest.TestCase):
         self.assertIn("out of 100", page)
         self.assertIn("why it matters", page)
         self.assertIn("without your", page)
+
+
+class ReleaseRadarTest(unittest.TestCase):
+    def setUp(self):
+        self.data = release_radar.load()
+
+    def test_csm_gets_case_specialist(self):
+        titles = [c["title"] for c in
+                  release_radar.relevant(self.data, ["csm"])]
+        self.assertTrue(any("Case Management" in t for t in titles))
+
+    def test_security_verdicts(self):
+        v = release_radar.security_verdict
+        self.assertEqual(v(self.data, "Brazil Patch 4")["verdict"],
+                         "fixed")
+        self.assertEqual(v(self.data, "Brazil Patch 2")["verdict"],
+                         "check_hotfix_week")
+        self.assertEqual(v(self.data, "Australia Patch 4")["verdict"],
+                         "patch_now")
+        self.assertEqual(v(self.data, "kuch bhi")["verdict"], "unknown")
+
+    def test_stale_data_warns(self):
+        from datetime import date, timedelta
+        old = date.fromisoformat(self.data["checked_on"]) + \
+            timedelta(days=20)
+        self.assertTrue(release_radar.staleness(self.data, old)["stale"])
+        fresh = date.fromisoformat(self.data["checked_on"])
+        self.assertFalse(
+            release_radar.staleness(self.data, fresh)["stale"])
+
+    def test_every_change_has_source(self):
+        for c in self.data["changes"]:
+            self.assertTrue(c["source"].startswith("https://"), c["id"])
+            self.assertTrue(c["plain"] and c["action"], c["id"])
 
 
 if __name__ == "__main__":
